@@ -56,6 +56,11 @@ class Admin_Post_Navigation
         add_action('edit_form_top', [$this, 'render_navigation']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_assets']);
         add_action('enqueue_block_editor_assets', [$this, 'enqueue_block_assets']);
+
+        // キャッシュ無効化（投稿の保存・削除・ゴミ箱移動でバージョンを上げる）
+        add_action('save_post', [$this, 'invalidate_posts_cache']);
+        add_action('deleted_post', [$this, 'invalidate_posts_cache']);
+        add_action('trashed_post', [$this, 'invalidate_posts_cache']);
     }
 
     /**
@@ -102,18 +107,81 @@ class Admin_Post_Navigation
     }
 
     /**
-     * 現在のユーザーのプライマリロールを取得
+     * 現在のユーザーのロール一覧を取得（複数ロール対応）
+     *
+     * @return string[] role slug の配列
+     */
+    protected function get_current_user_roles()
+    {
+        $user = wp_get_current_user();
+        if (!$user || !$user->ID) {
+            return [];
+        }
+        return (array) $user->roles;
+    }
+
+    /**
+     * 現在のユーザーのプライマリロールを取得（後方互換用）
      *
      * @return string
      */
     protected function get_current_user_role()
     {
-        $user = wp_get_current_user();
-        if (!$user || !$user->ID) {
-            return '';
-        }
-        $roles = (array) $user->roles;
+        $roles = $this->get_current_user_roles();
         return !empty($roles) ? $roles[0] : '';
+    }
+
+    /**
+     * 全ロールの設定をマージした有効設定を取得
+     * いずれかのロールで enabled=true なら有効、statuses は和集合
+     *
+     * @param string $post_type
+     * @return array {enabled: bool, statuses: string[]}
+     */
+    protected function get_effective_settings($post_type)
+    {
+        $roles    = $this->get_current_user_roles();
+        $enabled  = false;
+        $statuses = [];
+
+        foreach ($roles as $role) {
+            $s = $this->settings->get_post_type_settings($role, $post_type);
+            if (!empty($s['enabled'])) {
+                $enabled  = true;
+                $statuses = array_merge($statuses, (array) $s['statuses']);
+            }
+        }
+
+        return [
+            'enabled'  => $enabled,
+            'statuses' => !empty($statuses) ? array_values(array_unique($statuses)) : ['publish'],
+        ];
+    }
+
+    /**
+     * 投稿リストキャッシュのバージョンを取得
+     *
+     * @param string $post_type
+     * @return int
+     */
+    protected function get_posts_version($post_type)
+    {
+        return (int) get_option('apn_posts_version_' . $post_type, 0);
+    }
+
+    /**
+     * 投稿保存・削除時にその投稿タイプのキャッシュを全て無効化
+     * バージョン番号を上げることで既存キャッシュキーを参照させなくする
+     *
+     * @param int $post_id
+     */
+    public function invalidate_posts_cache($post_id)
+    {
+        $post_type = get_post_type($post_id);
+        if (!$post_type) {
+            return;
+        }
+        update_option('apn_posts_version_' . $post_type, $this->get_posts_version($post_type) + 1);
     }
 
     /**
@@ -132,8 +200,7 @@ class Admin_Post_Navigation
         }
 
         // 設定で無効化されている投稿タイプは読み込まない
-        $role = $this->get_current_user_role();
-        $settings = $this->settings->get_post_type_settings($role, $post->post_type);
+        $settings = $this->get_effective_settings($post->post_type);
         if (!$settings['enabled']) {
             return;
         }
@@ -158,6 +225,11 @@ class Admin_Post_Navigation
             'next'      => null,
             'currentId' => $post->ID,
             'posts'     => [],
+            'labels'    => [
+                'quickMove'         => __('Quick Move:', 'admin-post-navigation'),
+                'selectDestination' => __('Select a destination', 'admin-post-navigation'),
+                'go'                => __('Go', 'admin-post-navigation'),
+            ],
         ];
 
         if ($adjacent['prev']) {
@@ -196,7 +268,7 @@ class Admin_Post_Navigation
         wp_enqueue_script(
             'apn-block',
             $base . 'js/admin-post-navigation-block.js',
-            [],
+            ['wp-plugins', 'wp-edit-post', 'wp-element', 'wp-i18n', 'wp-components'],
             $js_ver,
             true
         );
@@ -206,14 +278,14 @@ class Admin_Post_Navigation
 
     /**
      * 現在の編集画面に表示する全投稿を取得
+     * 結果は transient キャッシュ（投稿更新・削除でバージョン無効化）
      *
      * @param WP_Post $post 現在の投稿
      * @return WP_Post[] 投稿の配列
      */
     protected function get_all_posts($post)
     {
-        $role = $this->get_current_user_role();
-        $settings = $this->settings->get_post_type_settings($role, $post->post_type);
+        $settings = $this->get_effective_settings($post->post_type);
 
         if (!$settings['enabled']) {
             return [];
@@ -232,7 +304,21 @@ class Admin_Post_Navigation
          */
         $args = apply_filters('apn_query_args', $args, $post);
 
-        return get_posts($args);
+        // キャッシュキー（クエリ条件・ロール・バージョンを含める）
+        $version   = $this->get_posts_version($post->post_type);
+        $cache_key = 'apn_posts_' . $post->post_type . '_' . md5(
+            wp_json_encode($args) . '|' . implode(',', $this->get_current_user_roles()) . '|' . $version
+        );
+
+        $cached = get_transient($cache_key);
+        if (is_array($cached)) {
+            return $cached;
+        }
+
+        $posts = get_posts($args);
+        set_transient($cache_key, $posts, 10 * MINUTE_IN_SECONDS);
+
+        return $posts;
     }
 
     /**
@@ -296,8 +382,7 @@ class Admin_Post_Navigation
         }
 
         // 設定で無効化されている投稿タイプは表示しない
-        $role = $this->get_current_user_role();
-        $settings = $this->settings->get_post_type_settings($role, $post->post_type);
+        $settings = $this->get_effective_settings($post->post_type);
         if (!$settings['enabled']) {
             return;
         }

@@ -120,26 +120,26 @@
 }
 
 /* ==========================================
- * ブロックエディタ用（editor-header__center内）
- * 配置・サイズは維持し、色のみクラシックエディタと共通化
+ * ブロックエディタ用（PluginPostStatusInfo内・サイドバー上部）
+ * サイドバー幅に収めるため折り返し対応
  * ========================================== */
 
 .apn-block-nav {
     margin: 0;
     padding: 0;
     width: 100%;
-    display: flex;
-    align-items: center;
-    column-gap: 1em;
 }
 
 .apn-block-nav .apn-navigation-links {
     width: 100%;
     gap: 8px;
+    flex-wrap: wrap;       /* 狭いサイドバーで折り返す */
 }
 
 .apn-block-nav .apn-navigation-form {
     gap: 6px;
+    flex-basis: 100%;      /* クイック移動は全幅で1行 */
+    order: 3;              /* 前/次の下に配置 */
 }
 
 .apn-block-nav .apn-navigation-form label {
@@ -148,14 +148,16 @@
 }
 
 .apn-block-nav .apn-navigation-form select {
-    min-width: 200px;
-    max-width: 400px;
+    min-width: 0;
+    flex: 1;
     padding: 3px 6px;
     font-size: 12px;
 }
 
-@media (max-width: 782px) {
-    .apn-block-nav .apn-navigation-form select {
-        min-width: 120px;
-    }
+/* 前/次を左右に寄せる */
+.apn-block-nav .apn-prev-post {
+    margin-right: auto;
+}
+.apn-block-nav .apn-next-post {
+    margin-left: auto;
 }

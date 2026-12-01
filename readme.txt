@@ -56,7 +56,7 @@ Admin Post Navigation adds a navigation bar to the top of the post edit screen, 
 
 = ブロックエディタ（Gutenberg）に対応していますか？ =
 
-はい。ブロックエディタでは、`.editor-header__center` の内容を置き換えます。将来の WordPress バージョンでこのクラス名が変更された場合、ブロックエディタでは表示されなくなる可能性がありますが、クラシックエディタでは引き続き動作します。
+はい。ブロックエディタでは、公式の `PluginPostStatusInfo` スロットを使ってサイドバー（投稿パネル）上部にナビゲーションを表示します。公式APIのため WordPress の将来のバージョンでも安定して動作します。
 
 = Intuitive Custom Post Order プラグインに対応していますか？ =
 
@@ -70,7 +70,7 @@ Admin Post Navigation adds a navigation bar to the top of the post edit screen, 
 
 = Does this work with the Block Editor (Gutenberg)? =
 
-Yes. In the Block Editor, the navigation bar replaces the content of `.editor-header__center`. If a future WordPress version changes this class name, the navigation may stop appearing in the Block Editor, but the Classic Editor will continue to work.
+Yes. In the Block Editor, the navigation is displayed at the top of the sidebar (Post panel) via the official `PluginPostStatusInfo` slot, so it remains stable across future WordPress versions.
 
 = Does this work with the Intuitive Custom Post Order plugin? =
 

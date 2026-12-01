@@ -1,0 +1,109 @@
+# Admin Post Navigation - 日本語翻訳
+# Copyright (C) 2026 Solarus Co.,Ltd.
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Admin Post Navigation 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/solarus/admin-post-navigation/issues\n"
+"POT-Creation-Date: 2026-12-01 14:00+0900\n"
+"PO-Revision-Date: 2026-12-01 14:00+0900\n"
+"Last-Translator: Solarus Co.,Ltd.\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit\n"
+
+#: admin-post-navigation.php
+msgid "Quick Move:"
+msgstr "クイック移動:"
+
+#: admin-post-navigation.php
+msgid "Select a destination"
+msgstr "移動先を選択"
+
+#: admin-post-navigation.php
+msgid "Go"
+msgstr "移動"
+
+#: includes/class-apn-settings.php
+msgid "Published"
+msgstr "公開済み"
+
+#: includes/class-apn-settings.php
+msgid "Scheduled"
+msgstr "予約済み"
+
+#: includes/class-apn-settings.php
+msgid "Draft"
+msgstr "下書き"
+
+#: includes/class-apn-settings.php
+msgid "Pending Review"
+msgstr "レビュー待ち"
+
+#: includes/class-apn-settings.php
+msgid "Private"
+msgstr "非公開"
+
+#: includes/class-apn-settings.php
+msgid "Admin Post Navigation"
+msgstr "Admin Post Navigation"
+
+#: includes/class-apn-settings.php
+msgid "Admin Post Navigation Settings"
+msgstr "Admin Post Navigation 設定"
+
+#: includes/class-apn-settings.php
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+#: includes/class-apn-settings.php
+msgid "Welcome to the initial setup."
+msgstr "初期設定へようこそ。"
+
+#: includes/class-apn-settings.php
+msgid "For each role, select the post types to enable navigation and the post statuses to include."
+msgstr "権限グループごとに、ナビゲーションを有効にする投稿タイプと対象のステータスを選択してください。"
+
+#: includes/class-apn-settings.php
+msgid "Enabled"
+msgstr "有効"
+
+#: includes/class-apn-settings.php
+msgid "Post Type"
+msgstr "投稿タイプ"
+
+#: includes/class-apn-settings.php
+msgid "Slug"
+msgstr "スラッグ"
+
+#: includes/class-apn-settings.php
+msgid "Post Statuses"
+msgstr "ステータス"
+
+#: includes/class-apn-settings.php
+msgid "Save Settings"
+msgstr "設定を保存"
+
+#: includes/class-apn-settings.php
+msgid "Usage"
+msgstr "使い方"
+
+#: includes/class-apn-settings.php
+msgid "Use the tabs above to switch between roles and configure settings for each role."
+msgstr "上のタブで権限グループを切り替え、権限グループごとに設定を行います。"
+
+#: includes/class-apn-settings.php
+msgid "Navigation is displayed only on the edit screen of post types that have \"Enabled\" checked."
+msgstr "「有効」にチェックした投稿タイプの編集画面にのみナビゲーションが表示されます。"
+
+#: includes/class-apn-settings.php
+msgid "Only posts with the selected \"Post Statuses\" will appear as candidates for previous/next/quick move."
+msgstr "選択した「ステータス」の投稿のみが、前へ/次へ/クイック移動の候補になります。"
+
+#: includes/class-apn-settings.php
+msgid "Sort order is determined by menu_order (manual ordering via Intuitive Custom Post Order, etc.) and then by post date."
+msgstr "並び順は menu_order（Intuitive Custom Post Order 等の手動並び替え）、その後投稿日時で決まります。"
