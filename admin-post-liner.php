@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Plugin Name: WP Admin Post Liner
- * Plugin URI: https://github.com/mitchie-NSKW/wp-admin-post-liner
+ * Plugin Name: Admin Post Liner
+ * Plugin URI: https://github.com/mitchie-NSKW/admin-post-liner
  * Description: Adds previous/next post navigation links and a quick-move select box to the post edit screen. Supports per-post-type enable/disable and post status filtering. Respects manual menu order from the Intuitive Custom Post Order plugin.
  * Version: 1.2.0
  * Requires at least: 5.8
@@ -11,7 +11,7 @@
  * Author URI: https://x.com/nskw_g
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: wp-admin-post-liner
+ * Text Domain: admin-post-liner
  * Domain Path: /languages
  */
 
@@ -19,31 +19,31 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('WAPL_VERSION', '1.2.0');
-define('WAPL_FILE', __FILE__);
-define('WAPL_DIR', plugin_dir_path(__FILE__));
-define('WAPL_URL', plugin_dir_url(__FILE__));
-define('WAPL_OPTION_KEY', 'wapl_settings');
+define('APL_VERSION', '1.2.0');
+define('APL_FILE', __FILE__);
+define('APL_DIR', plugin_dir_path(__FILE__));
+define('APL_URL', plugin_dir_url(__FILE__));
+define('APL_OPTION_KEY', 'apl_settings');
 
-require_once WAPL_DIR . 'includes/class-wapl-settings.php';
+require_once APL_DIR . 'includes/class-apl-settings.php';
 
 /**
  * 言語ファイルの読み込み
  */
 add_action('init', function () {
     // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- GitHub配布時の翻訳読み込みに必要
-    load_plugin_textdomain('wp-admin-post-liner', false, dirname(plugin_basename(WAPL_FILE)) . '/languages');
+    load_plugin_textdomain('admin-post-liner', false, dirname(plugin_basename(APL_FILE)) . '/languages');
 });
 
 /**
  * メインプラグインクラス
  */
-class WP_Admin_Post_Liner
+class Admin_Post_Liner
 {
     /**
      * 設定インスタンス
      *
-     * @var WAPL_Settings
+     * @var APL_Settings
      */
     protected $settings;
 
@@ -52,7 +52,7 @@ class WP_Admin_Post_Liner
      */
     public function __construct()
     {
-        $this->settings = new WAPL_Settings();
+        $this->settings = new APL_Settings();
 
         add_action('edit_form_top', [$this, 'render_navigation']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_assets']);
@@ -69,23 +69,23 @@ class WP_Admin_Post_Liner
      */
     public function enqueue_assets($hook)
     {
-        $base = WAPL_URL;
+        $base = APL_URL;
 
         if (in_array($hook, ['post.php', 'post-new.php'], true)) {
-            $css_path = WAPL_DIR . 'css/wp-admin-post-liner.css';
-            $js_path  = WAPL_DIR . 'js/wp-admin-post-liner.js';
-            $css_ver  = file_exists($css_path) ? filemtime($css_path) : WAPL_VERSION;
-            $js_ver   = file_exists($js_path) ? filemtime($js_path) : WAPL_VERSION;
+            $css_path = APL_DIR . 'css/admin-post-liner.css';
+            $js_path  = APL_DIR . 'js/admin-post-liner.js';
+            $css_ver  = file_exists($css_path) ? filemtime($css_path) : APL_VERSION;
+            $js_ver   = file_exists($js_path) ? filemtime($js_path) : APL_VERSION;
 
             wp_enqueue_style(
-                'wp-admin-post-liner',
-                $base . 'css/wp-admin-post-liner.css',
+                'admin-post-liner',
+                $base . 'css/admin-post-liner.css',
                 [],
                 $css_ver
             );
             wp_enqueue_script(
-                'wp-admin-post-liner',
-                $base . 'js/wp-admin-post-liner.js',
+                'admin-post-liner',
+                $base . 'js/admin-post-liner.js',
                 ['jquery'],
                 $js_ver,
                 true
@@ -94,13 +94,13 @@ class WP_Admin_Post_Liner
 
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- アセット読み込み判定用の表示パラメータ
         $page = isset($_GET['page']) ? sanitize_text_field(wp_unslash($_GET['page'])) : '';
-        if ($page === 'wp-admin-post-liner') {
-            $settings_css_path = WAPL_DIR . 'css/admin-settings.css';
-            $settings_ver      = file_exists($settings_css_path) ? filemtime($settings_css_path) : WAPL_VERSION;
+        if ($page === 'admin-post-liner') {
+            $settings_css_path = APL_DIR . 'css/admin-settings.css';
+            $settings_ver      = file_exists($settings_css_path) ? filemtime($settings_css_path) : APL_VERSION;
 
             wp_enqueue_style('dashicons');
             wp_enqueue_style(
-                'wapl-settings',
+                'apl-settings',
                 $base . 'css/admin-settings.css',
                 [],
                 $settings_ver
@@ -173,7 +173,7 @@ class WP_Admin_Post_Liner
      */
     protected function get_posts_version($post_type)
     {
-        return (int) get_option('wapl_posts_version_' . $post_type, 0);
+        return (int) get_option('apl_posts_version_' . $post_type, 0);
     }
 
     /**
@@ -188,7 +188,7 @@ class WP_Admin_Post_Liner
         if (!$post_type) {
             return;
         }
-        update_option('wapl_posts_version_' . $post_type, $this->get_posts_version($post_type) + 1);
+        update_option('apl_posts_version_' . $post_type, $this->get_posts_version($post_type) + 1);
     }
 
     /**
@@ -234,8 +234,8 @@ class WP_Admin_Post_Liner
             'posts'     => [],
             'arrowNav'  => !empty($settings['arrow_nav']),
             'labels'    => [
-                'quickMove'         => __('Quick Move:', 'wp-admin-post-liner'),
-                'selectDestination' => __('Select a destination', 'wp-admin-post-liner'),
+                'quickMove'         => __('Quick Move:', 'admin-post-liner'),
+                'selectDestination' => __('Select a destination', 'admin-post-liner'),
             ],
         ];
 
@@ -259,28 +259,28 @@ class WP_Admin_Post_Liner
             ];
         }
 
-        $base     = WAPL_URL;
-        $css_path = WAPL_DIR . 'css/wp-admin-post-liner.css';
-        $js_path  = WAPL_DIR . 'js/wp-admin-post-liner-block.js';
-        $css_ver  = file_exists($css_path) ? filemtime($css_path) : WAPL_VERSION;
-        $js_ver   = file_exists($js_path) ? filemtime($js_path) : WAPL_VERSION;
+        $base     = APL_URL;
+        $css_path = APL_DIR . 'css/admin-post-liner.css';
+        $js_path  = APL_DIR . 'js/admin-post-liner-block.js';
+        $css_ver  = file_exists($css_path) ? filemtime($css_path) : APL_VERSION;
+        $js_ver   = file_exists($js_path) ? filemtime($js_path) : APL_VERSION;
 
         wp_enqueue_style(
-            'wapl-block',
-            $base . 'css/wp-admin-post-liner.css',
+            'apl-block',
+            $base . 'css/admin-post-liner.css',
             [],
             $css_ver
         );
 
         wp_enqueue_script(
-            'wapl-block',
-            $base . 'js/wp-admin-post-liner-block.js',
+            'apl-block',
+            $base . 'js/admin-post-liner-block.js',
             ['wp-plugins', 'wp-edit-post', 'wp-element', 'wp-i18n', 'wp-components'],
             $js_ver,
             true
         );
 
-        wp_localize_script('wapl-block', 'waplBlockData', $nav_data);
+        wp_localize_script('apl-block', 'aplBlockData', $nav_data);
     }
 
     /**
@@ -309,12 +309,12 @@ class WP_Admin_Post_Liner
         /**
          * 取得条件を上書き可能にするフィルター
          */
-        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- wapl_ は本プラグインのprefix
-        $args = apply_filters('wapl_query_args', $args, $post);
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- apl_ は本プラグインのprefix
+        $args = apply_filters('apl_query_args', $args, $post);
 
         // キャッシュキー（クエリ条件・ロール・バージョンを含める）
         $version   = $this->get_posts_version($post->post_type);
-        $cache_key = 'wapl_posts_' . $post->post_type . '_' . md5(
+        $cache_key = 'apl_posts_' . $post->post_type . '_' . md5(
             wp_json_encode($args) . '|' . implode(',', $this->get_current_user_roles()) . '|' . $version
         );
 
@@ -407,32 +407,32 @@ class WP_Admin_Post_Liner
         $has_select = count($posts) > 1;
 
         // ←→キー移動用のデータをクラシックJSへ渡す
-        wp_localize_script('wp-admin-post-liner', 'waplNavData', [
+        wp_localize_script('admin-post-liner', 'aplNavData', [
             'arrowNav' => !empty($settings['arrow_nav']),
             'prevUrl'  => $prev_post ? get_edit_post_link($prev_post->ID, 'raw') : '',
             'nextUrl'  => $next_post ? get_edit_post_link($next_post->ID, 'raw') : '',
         ]);
 ?>
-        <div class="wp-admin-post-liner">
-            <div class="wapl-navigation-links">
+        <div class="admin-post-liner">
+            <div class="apl-navigation-links">
                 <?php if ($prev_post) : ?>
                     <?php
                     $prev_title = $this->truncate_title(esc_html($prev_post->post_title), 20);
                     $prev_link  = get_edit_post_link($prev_post->ID, 'raw');
                     ?>
-                    <a href="<?php echo esc_url($prev_link); ?>" class="wapl-prev-post">
-                        <span class="wapl-arrow">◀︎</span>
-                        <span class="wapl-title"><?php echo esc_html($prev_title); ?></span>
+                    <a href="<?php echo esc_url($prev_link); ?>" class="apl-prev-post">
+                        <span class="apl-arrow">◀︎</span>
+                        <span class="apl-title"><?php echo esc_html($prev_title); ?></span>
                     </a>
                 <?php else : ?>
-                    <span class="wapl-prev-post disabled">❙❙◀︎</span>
+                    <span class="apl-prev-post disabled">❙❙◀︎</span>
                 <?php endif; ?>
 
                 <?php if ($has_select) : ?>
-                    <div class="wapl-navigation-form">
-                        <label for="wapl-post-select"><?php esc_html_e('Quick Move:', 'wp-admin-post-liner'); ?></label>
-                        <select id="wapl-post-select">
-                            <option disabled selected value=""><?php esc_html_e('Select a destination', 'wp-admin-post-liner'); ?></option>
+                    <div class="apl-navigation-form">
+                        <label for="apl-post-select"><?php esc_html_e('Quick Move:', 'admin-post-liner'); ?></label>
+                        <select id="apl-post-select">
+                            <option disabled selected value=""><?php esc_html_e('Select a destination', 'admin-post-liner'); ?></option>
                             <?php foreach ($posts as $p) :
                                 $opt_title = $this->truncate_title(esc_html($p->post_title), 30);
                                 $opt_link  = get_edit_post_link($p->ID, 'raw');
@@ -451,12 +451,12 @@ class WP_Admin_Post_Liner
                     $next_title = $this->truncate_title(esc_html($next_post->post_title), 20);
                     $next_link  = get_edit_post_link($next_post->ID, 'raw');
                     ?>
-                    <a href="<?php echo esc_url($next_link); ?>" class="wapl-next-post">
-                        <span class="wapl-title"><?php echo esc_html($next_title); ?></span>
-                        <span class="wapl-arrow">▶︎</span>
+                    <a href="<?php echo esc_url($next_link); ?>" class="apl-next-post">
+                        <span class="apl-title"><?php echo esc_html($next_title); ?></span>
+                        <span class="apl-arrow">▶︎</span>
                     </a>
                 <?php else : ?>
-                    <span class="wapl-next-post disabled">▶︎❙❙</span>
+                    <span class="apl-next-post disabled">▶︎❙❙</span>
                 <?php endif; ?>
             </div>
         </div>
@@ -468,31 +468,31 @@ class WP_Admin_Post_Liner
  * プラグイン有効化時の処理
  * 初回設定ウィザードのためのリダイレクトフラグをセット
  */
-// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- wapl_ は本プラグインのprefix
-function wapl_activate()
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- apl_ は本プラグインのprefix
+function apl_activate()
 {
-    if (false === get_option(WAPL_OPTION_KEY)) {
-        set_transient('wapl_activation_redirect', true, 30);
+    if (false === get_option(APL_OPTION_KEY)) {
+        set_transient('apl_activation_redirect', true, 30);
     }
 }
-register_activation_hook(__FILE__, 'wapl_activate');
+register_activation_hook(__FILE__, 'apl_activate');
 
 /**
  * 有効化後のリダイレクト
  */
-// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- wapl_ は本プラグインのprefix
-function wapl_activation_redirect()
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- apl_ は本プラグインのprefix
+function apl_activation_redirect()
 {
-    if (get_transient('wapl_activation_redirect')) {
-        delete_transient('wapl_activation_redirect');
+    if (get_transient('apl_activation_redirect')) {
+        delete_transient('apl_activation_redirect');
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- リダイレクト判定用の表示パラメータ
-        if (isset($_GET['page']) && sanitize_text_field(wp_unslash($_GET['page'])) === 'wp-admin-post-liner') {
+        if (isset($_GET['page']) && sanitize_text_field(wp_unslash($_GET['page'])) === 'admin-post-liner') {
             return;
         }
-        wp_safe_redirect(admin_url('options-general.php?page=wp-admin-post-liner'));
+        wp_safe_redirect(admin_url('options-general.php?page=admin-post-liner'));
         exit;
     }
 }
-add_action('admin_init', 'wapl_activation_redirect');
+add_action('admin_init', 'apl_activation_redirect');
 
-new WP_Admin_Post_Liner();
+new Admin_Post_Liner();

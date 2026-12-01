@@ -1,4 +1,4 @@
-# WP Admin Post Liner
+# Admin Post Liner
 
 A WordPress plugin that adds previous/next post navigation links and a quick-move select box to the post edit screen. Navigate between posts without returning to the post list.
 
@@ -22,9 +22,9 @@ A WordPress plugin that adds previous/next post navigation links and a quick-mov
 
 ## Installation
 
-1. Upload the `wp-admin-post-liner` folder to `/wp-content/plugins/`
+1. Upload the `admin-post-liner` folder to `/wp-content/plugins/`
 2. Activate the plugin through the **Plugins** menu in WordPress
-3. On first activation, you will be redirected to **Settings > WP Admin Post Liner**
+3. On first activation, you will be redirected to **Settings > Admin Post Liner**
 4. Configure post types, post statuses, and arrow key navigation for each role
 5. Open any post edit screen to see the navigation bar
 

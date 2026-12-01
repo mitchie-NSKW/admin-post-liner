@@ -1,67 +1,67 @@
 /**
- * WP Admin Post Liner - 設定ページ用スタイル
+ * Admin Post Liner - 設定ページ用スタイル
  */
 
-.wapl-settings-wrap {
+.apl-settings-wrap {
     /* max-width: 1280px; */
 }
 
-.wapl-settings-wrap h1 {
+.apl-settings-wrap h1 {
     margin-bottom: 16px;
 }
 
 /* 初回ウィザード案内 */
-.wapl-wizard-notice {
+.apl-wizard-notice {
     border-left-color: #0073aa;
     margin: 15px 0;
     padding: 12px 16px;
 }
 
-.wapl-wizard-notice p {
+.apl-wizard-notice p {
     margin: 0;
     line-height: 1.6;
 }
 
 /* 権限タブ */
-.wapl-role-tabs {
+.apl-role-tabs {
     margin: 16px 0 0;
     padding-top: 0;
 }
 
-.wapl-role-tabs .nav-tab {
+.apl-role-tabs .nav-tab {
     cursor: pointer;
 }
 
-.wapl-role-tabs .nav-tab-active {
+.apl-role-tabs .nav-tab-active {
     /* background: transparent;
     border-bottom: 1px solid transparent; */
 }
 
 /* WP標準の2カラムレイアウト（poststuff / columns-2）を利用 */
-.wapl-layout {
+.apl-layout {
     margin-top: 16px;
     /* background: #fff; */
 }
 
-.wapl-layout #post-body {
+.apl-layout #post-body {
     margin: 0;
 }
 
 /* 投稿タイプ一覧テーブル */
-.wapl-post-types-table {
+.apl-post-types-table {
     margin-top: 0;
 }
 
-.wapl-post-types-table th {
+.apl-post-types-table th {
     font-weight: 600;
 }
 
-.wapl-post-types-table .wapl-col-enabled {
+.apl-post-types-table .apl-col-enabled {
     width: 60px;
     text-align: center;
 }
 
-.wapl-post-types-table .wapl-col-slug code {
+.apl-post-types-table .apl-col-slug code {
     background: rgba(0, 0, 0, 0.05);
     padding: 2px 6px;
     border-radius: 3px;
@@ -69,13 +69,13 @@
 }
 
 /* 投稿タイプ名の前のメニューアイコン */
-.wapl-post-types-table .wapl-col-name {
+.apl-post-types-table .apl-col-name {
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
-.wapl-post-types-table .wapl-menu-icon {
+.apl-post-types-table .apl-menu-icon {
     font-size: 20px;
     width: 20px;
     height: 20px;
@@ -84,30 +84,30 @@
 }
 
 /* 公開状態チェックボックス */
-.wapl-post-types-table .wapl-col-statuses {
+.apl-post-types-table .apl-col-statuses {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
 }
 
 /* サイドバーの使い方ボックス */
-.wapl-help-box .inside ul {
+.apl-help-box .inside ul {
     margin-left: 18px;
     line-height: 1.7;
 }
 
-.wapl-help-box .inside li {
+.apl-help-box .inside li {
     margin-bottom: 6px;
 }
 
 /* レスポンシブ */
 @media (max-width: 768px) {
-    .wapl-post-types-table .wapl-col-statuses {
+    .apl-post-types-table .apl-col-statuses {
         flex-direction: column;
         gap: 6px;
     }
 
-    .wapl-post-types-table .wapl-col-slug {
+    .apl-post-types-table .apl-col-slug {
         display: none;
     }
 }

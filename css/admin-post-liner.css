@@ -1,14 +1,14 @@
 /**
- * WP Admin Post Liner
+ * Admin Post Liner
  * 投稿編集画面のナビゲーションスタイル
  */
 
 /* アクセントカラー: --wp-admin-theme-color が定義されていればそれを使い、
    未定義（クラシックエディタ等）の場合は #0073aa にフォールバック */
-.wp-admin-post-liner {
-    --wapl-accent: var(--wp-admin-theme-color, #0073aa);
-    --wapl-accent-bg: color-mix(in srgb, var(--wapl-accent) 10%, transparent);
-    --wapl-accent-hover: color-mix(in srgb, var(--wapl-accent) 90%, #ffffff);
+.admin-post-liner {
+    --apl-accent: var(--wp-admin-theme-color, #0073aa);
+    --apl-accent-bg: color-mix(in srgb, var(--apl-accent) 10%, transparent);
+    --apl-accent-hover: color-mix(in srgb, var(--apl-accent) 90%, #ffffff);
     margin: 10px 0;
     padding: 0;
     background: transparent;
@@ -18,7 +18,7 @@
     -webkit-user-select: none;
 }
 
-.wapl-navigation-links {
+.apl-navigation-links {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -26,35 +26,35 @@
 }
 
 /* 前/次リンク */
-.wp-admin-post-liner .wapl-prev-post,
-.wp-admin-post-liner .wapl-next-post {
+.admin-post-liner .apl-prev-post,
+.admin-post-liner .apl-next-post {
     display: flex;
     align-items: center;
     text-decoration: none;
-    color: var(--wapl-accent);
+    color: var(--apl-accent);
     padding: 8px 12px;
-    background: var(--wapl-accent-bg);
+    background: var(--apl-accent-bg);
     border-radius: 3px;
     transition: background 0.2s, color 0.2s;
 }
 
-.wp-admin-post-liner .wapl-prev-post:hover,
-.wp-admin-post-liner .wapl-next-post:hover {
-    background: var(--wapl-accent);
+.admin-post-liner .apl-prev-post:hover,
+.admin-post-liner .apl-next-post:hover {
+    background: var(--apl-accent);
     color: #ffffff;
 }
 
-.wp-admin-post-liner .wapl-prev-post .wapl-arrow {
+.admin-post-liner .apl-prev-post .apl-arrow {
     margin-right: 8px;
 }
 
-.wp-admin-post-liner .wapl-next-post .wapl-arrow {
+.admin-post-liner .apl-next-post .apl-arrow {
     margin-left: 8px;
 }
 
 /* 無効状態 */
-.wp-admin-post-liner .wapl-prev-post.disabled,
-.wp-admin-post-liner .wapl-next-post.disabled {
+.admin-post-liner .apl-prev-post.disabled,
+.admin-post-liner .apl-next-post.disabled {
     color: #ccc;
     padding: 8px 12px;
     background: transparent;
@@ -65,7 +65,7 @@
 }
 
 /* クイック移動フォーム */
-.wp-admin-post-liner .wapl-navigation-form {
+.admin-post-liner .apl-navigation-form {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -73,11 +73,11 @@
     flex: 1 0 auto;
 }
 
-.wp-admin-post-liner .wapl-navigation-form label {
+.admin-post-liner .apl-navigation-form label {
     font-size: 12px;
 }
 
-.wp-admin-post-liner .wapl-navigation-form select {
+.admin-post-liner .apl-navigation-form select {
     padding: 5px;
     border: 1px solid #ccc;
     border-radius: 3px;
@@ -87,17 +87,17 @@
 
 /* レスポンシブ */
 @media (max-width: 768px) {
-    .wp-admin-post-liner .wapl-navigation-links {
+    .admin-post-liner .apl-navigation-links {
         flex-direction: column;
         gap: 10px;
     }
 
-    .wp-admin-post-liner .wapl-navigation-form {
+    .admin-post-liner .apl-navigation-form {
         flex-direction: column;
         align-items: flex-start;
     }
 
-    .wp-admin-post-liner .wapl-navigation-form select {
+    .admin-post-liner .apl-navigation-form select {
         min-width: auto;
         width: 100%;
     }
@@ -108,30 +108,30 @@
  * サイドバー幅に収めるため折り返し対応
  * ========================================== */
 
-.wapl-block-nav {
+.apl-block-nav {
     margin: 0;
     padding: 0;
     width: 100%;
 }
 
-.wapl-block-nav .wapl-navigation-links {
+.apl-block-nav .apl-navigation-links {
     width: 100%;
     gap: 8px;
     flex-wrap: wrap;       /* 狭いサイドバーで折り返す */
 }
 
-.wapl-block-nav .wapl-navigation-form {
+.apl-block-nav .apl-navigation-form {
     gap: 6px;
     flex-basis: 100%;      /* クイック移動は全幅で1行 */
     order: 3;              /* 前/次の下に配置 */
 }
 
-.wapl-block-nav .wapl-navigation-form label {
+.apl-block-nav .apl-navigation-form label {
     font-size: 11px;
     white-space: nowrap;
 }
 
-.wapl-block-nav .wapl-navigation-form select {
+.apl-block-nav .apl-navigation-form select {
     min-width: 0;
     flex: 1;
     padding: 3px 6px;
@@ -139,9 +139,9 @@
 }
 
 /* 前/次を左右に寄せる */
-.wapl-block-nav .wapl-prev-post {
+.apl-block-nav .apl-prev-post {
     margin-right: auto;
 }
-.wapl-block-nav .wapl-next-post {
+.apl-block-nav .apl-next-post {
     margin-left: auto;
 }

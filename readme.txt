@@ -1,4 +1,4 @@
-=== WP Admin Post Liner ===
+=== Admin Post Liner ===
 Contributors: nasukawa
 Tags: admin, navigation, post, block editor, classic editor
 Requires at least: 5.8
@@ -12,7 +12,7 @@ Adds prev/next links, quick-move select, and arrow-key navigation to the post ed
 
 == Description ==
 
-WP Admin Post Liner は、投稿編集画面の上部にナビゲーションバーを追加し、投稿一覧に戻ることなく投稿間をすばやく移動できるようにします。
+Admin Post Liner は、投稿編集画面の上部にナビゲーションバーを追加し、投稿一覧に戻ることなく投稿間をすばやく移動できるようにします。
 
 **機能**
 
@@ -25,7 +25,7 @@ WP Admin Post Liner は、投稿編集画面の上部にナビゲーションバ
 
 ---
 
-WP Admin Post Liner adds a navigation bar to the top of the post edit screen, allowing you to quickly move between posts without returning to the post list.
+Admin Post Liner adds a navigation bar to the top of the post edit screen, allowing you to quickly move between posts without returning to the post list.
 
 **Features**
 
@@ -38,17 +38,17 @@ WP Admin Post Liner adds a navigation bar to the top of the post edit screen, al
 
 == Installation ==
 
-1. `wp-admin-post-liner` フォルダを `/wp-content/plugins/` にアップロードします。
+1. `admin-post-liner` フォルダを `/wp-content/plugins/` にアップロードします。
 2. WordPress の **プラグイン** メニューから有効化します。
-3. 初回有効化時、**設定 > WP Admin Post Liner** にリダイレクトされます。
+3. 初回有効化時、**設定 > Admin Post Liner** にリダイレクトされます。
 4. 各権限ごとに投稿タイプと公開状態を設定します。
 5. 投稿編集画面を開くとナビゲーションバーが表示されます。
 
 ---
 
-1. Upload the `wp-admin-post-liner` folder to `/wp-content/plugins/`.
+1. Upload the `admin-post-liner` folder to `/wp-content/plugins/`.
 2. Activate the plugin through the **Plugins** menu in WordPress.
-3. On first activation, you will be redirected to **Settings > WP Admin Post Liner**.
+3. On first activation, you will be redirected to **Settings > Admin Post Liner**.
 4. Configure the post types and post statuses for each role.
 5. Open any post edit screen to see the navigation bar.
 
@@ -137,9 +137,9 @@ Yes. The settings page provides tabs for each role. You can enable/disable the n
 Adds Japanese support, arrow-key navigation, official Block Editor API, caching, and multi-role support. Enable "Allow arrow keys" in Settings.
 
 = 1.1.0 =
-ブロックエディタサポートと権限別設定を追加しました。アップグレード後、設定 > WP Admin Post Liner で設定を行ってください。
+ブロックエディタサポートと権限別設定を追加しました。アップグレード後、設定 > Admin Post Liner で設定を行ってください。
 
-Added Block Editor support and per-role settings. After upgrading, visit Settings > WP Admin Post Liner to configure.
+Added Block Editor support and per-role settings. After upgrading, visit Settings > Admin Post Liner to configure.
 
 == Disclaimer ==
 

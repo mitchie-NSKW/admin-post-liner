@@ -1,19 +1,19 @@
 /**
- * WP Admin Post Liner - ブロックエディタ用
+ * Admin Post Liner - ブロックエディタ用
  * 公式API（PluginPostStatusInfo slotFill）でサイドバー上部にナビを表示する
  * wp.element.createElement を使うためビルド不要
  */
 (function () {
     'use strict';
 
-    if (typeof waplBlockData === 'undefined' || typeof wp === 'undefined' || !wp.plugins || !wp.editPost) {
+    if (typeof aplBlockData === 'undefined' || typeof wp === 'undefined' || !wp.plugins || !wp.editPost) {
         return;
     }
 
     var el = wp.element.createElement;
     var registerPlugin = wp.plugins.registerPlugin;
     var PluginPostStatusInfo = wp.editPost.PluginPostStatusInfo;
-    var data = waplBlockData;
+    var data = aplBlockData;
 
     /**
      * セレクト変更・Goボタンで選択投稿へ遷移
@@ -41,31 +41,31 @@
 
         return el(
             PluginPostStatusInfo,
-            { className: 'wp-admin-post-liner wapl-block-nav' },
+            { className: 'admin-post-liner apl-block-nav' },
             el(
                 'div',
-                { className: 'wapl-navigation-links' },
+                { className: 'apl-navigation-links' },
 
                 // 前
                 data.prev
                     ? el(
                         'a',
-                        { href: data.prev.url, className: 'wapl-prev-post' },
-                        el('span', { className: 'wapl-arrow' }, '◀︎'),
-                        el('span', { className: 'wapl-title' }, data.prev.title)
+                        { href: data.prev.url, className: 'apl-prev-post' },
+                        el('span', { className: 'apl-arrow' }, '◀︎'),
+                        el('span', { className: 'apl-title' }, data.prev.title)
                     )
-                    : el('span', { className: 'wapl-prev-post disabled' }, '❙❙◀︎'),
+                    : el('span', { className: 'apl-prev-post disabled' }, '❙❙◀︎'),
 
                 // クイック移動
                 posts.length > 1 &&
                     el(
                         'div',
-                        { className: 'wapl-navigation-form' },
-                        el('label', { htmlFor: 'wapl-post-select' }, labels.quickMove || 'Quick Move:'),
+                        { className: 'apl-navigation-form' },
+                        el('label', { htmlFor: 'apl-post-select' }, labels.quickMove || 'Quick Move:'),
                         el(
                             'select',
                             {
-                                id: 'wapl-post-select',
+                                id: 'apl-post-select',
                                 defaultValue: currentUrl,
                                 onChange: function (e) {
                                     goTo(e.target.value);
@@ -82,16 +82,16 @@
                 data.next
                     ? el(
                         'a',
-                        { href: data.next.url, className: 'wapl-next-post' },
-                        el('span', { className: 'wapl-title' }, data.next.title),
-                        el('span', { className: 'wapl-arrow' }, '▶︎')
+                        { href: data.next.url, className: 'apl-next-post' },
+                        el('span', { className: 'apl-title' }, data.next.title),
+                        el('span', { className: 'apl-arrow' }, '▶︎')
                     )
-                    : el('span', { className: 'wapl-next-post disabled' }, '▶︎❙❙')
+                    : el('span', { className: 'apl-next-post disabled' }, '▶︎❙❙')
             )
         );
     }
 
-    registerPlugin('wp-admin-post-liner', { render: Navigation });
+    registerPlugin('admin-post-liner', { render: Navigation });
 
     // ←→キーで前/次の投稿へ移動（入力要素にフォーカスがある場合は無効）
     if (data.arrowNav) {
