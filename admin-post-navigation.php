@@ -7,8 +7,8 @@
  * Version: 1.2.0
  * Requires at least: 5.8
  * Requires PHP: 7.4
- * Author: Solarus Co.,Ltd.
- * Author URI: https://www.solarus.co.jp/
+ * Author: 茄子川導彦
+ * Author URI: https://x.com/nskw_g
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: admin-post-navigation
