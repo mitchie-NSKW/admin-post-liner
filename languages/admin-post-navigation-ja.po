@@ -107,3 +107,11 @@ msgstr "選択した「ステータス」の投稿のみが、前へ/次へ/ク�
 #: includes/class-apn-settings.php
 msgid "Sort order is determined by menu_order (manual ordering via Intuitive Custom Post Order, etc.) and then by post date."
 msgstr "並び順は menu_order（Intuitive Custom Post Order 等の手動並び替え）、その後投稿日時で決まります。"
+
+#: includes/class-apn-settings.php
+msgid "Arrow Keys (←/→)"
+msgstr "矢印キー（←/→）"
+
+#: includes/class-apn-settings.php
+msgid "Move between posts with the ←/→ arrow keys"
+msgstr "←/→矢印キーで投稿間を移動します"

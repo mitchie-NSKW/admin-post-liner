@@ -104,4 +104,22 @@
     }
 
     registerPlugin('admin-post-navigation', { render: Navigation });
+
+    // ←→キーで前/次の投稿へ移動（入力要素にフォーカスがある場合は無効）
+    if (data.arrowNav) {
+        document.addEventListener('keydown', function (e) {
+            var t = e.target;
+            var tag = (t.tagName || '').toLowerCase();
+            var inField = tag === 'input' || tag === 'textarea' || tag === 'select'
+                || t.isContentEditable || (t.closest && t.closest('[contenteditable="true"]'));
+            if (inField || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) {
+                return;
+            }
+            if (e.key === 'ArrowLeft' && data.prev) {
+                window.location.href = data.prev.url;
+            } else if (e.key === 'ArrowRight' && data.next) {
+                window.location.href = data.next.url;
+            }
+        });
+    }
 })();

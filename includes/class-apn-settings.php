@@ -109,12 +109,13 @@ class APN_Settings
         if (isset($all[$role][$post_type]) && is_array($all[$role][$post_type])) {
             $setting = $all[$role][$post_type];
             return [
-                'enabled'  => !empty($setting['enabled']),
-                'statuses' => !empty($setting['statuses']) && is_array($setting['statuses'])
+                'enabled'   => !empty($setting['enabled']),
+                'statuses'  => !empty($setting['statuses']) && is_array($setting['statuses'])
                     ? array_values($setting['statuses']) : ['publish'],
+                'arrow_nav' => !empty($setting['arrow_nav']),
             ];
         }
-        return ['enabled' => false, 'statuses' => ['publish']];
+        return ['enabled' => false, 'statuses' => ['publish'], 'arrow_nav' => false];
     }
 
     /**
@@ -145,9 +146,10 @@ class APN_Settings
                 continue;
             }
             $clean[$post_type] = [
-                'enabled'  => !empty($setting['enabled']),
-                'statuses' => !empty($setting['statuses']) && is_array($setting['statuses'])
+                'enabled'   => !empty($setting['enabled']),
+                'statuses'  => !empty($setting['statuses']) && is_array($setting['statuses'])
                     ? array_values(array_map('strval', $setting['statuses'])) : ['publish'],
+                'arrow_nav' => !empty($setting['arrow_nav']),
             ];
         }
 
@@ -205,13 +207,14 @@ class APN_Settings
                 continue;
             }
             $clean[$post_type] = [
-                'enabled'  => !empty($setting['enabled']),
-                'statuses' => !empty($setting['statuses']) && is_array($setting['statuses'])
+                'enabled'   => !empty($setting['enabled']),
+                'statuses'  => !empty($setting['statuses']) && is_array($setting['statuses'])
                     ? array_intersect(
                         array_map('strval', $setting['statuses']),
                         array_keys($this->get_available_statuses())
                     )
                     : ['publish'],
+                'arrow_nav' => !empty($setting['arrow_nav']),
             ];
         }
 
@@ -347,17 +350,19 @@ class APN_Settings
                                         <th class="apn-col-name"><?php esc_html_e('Post Type', 'admin-post-navigation'); ?></th>
                                         <th class="apn-col-slug"><?php esc_html_e('Slug', 'admin-post-navigation'); ?></th>
                                         <th class="apn-col-statuses"><?php esc_html_e('Post Statuses', 'admin-post-navigation'); ?></th>
+                                        <th class="apn-col-arrow"><?php esc_html_e('Arrow Keys (←/→)', 'admin-post-navigation'); ?></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <?php foreach ($post_types as $pt) :
                                         $setting = isset($role_settings[$pt->name]) && is_array($role_settings[$pt->name])
                                             ? [
-                                                'enabled'  => !empty($role_settings[$pt->name]['enabled']),
-                                                'statuses' => !empty($role_settings[$pt->name]['statuses']) && is_array($role_settings[$pt->name]['statuses'])
+                                                'enabled'   => !empty($role_settings[$pt->name]['enabled']),
+                                                'statuses'  => !empty($role_settings[$pt->name]['statuses']) && is_array($role_settings[$pt->name]['statuses'])
                                                     ? array_values($role_settings[$pt->name]['statuses']) : ['publish'],
+                                                'arrow_nav' => !empty($role_settings[$pt->name]['arrow_nav']),
                                             ]
-                                            : ['enabled' => false, 'statuses' => ['publish']];
+                                            : ['enabled' => false, 'statuses' => ['publish'], 'arrow_nav' => false];
                                     ?>
                                         <tr>
                                             <td class="apn-col-enabled">
@@ -386,6 +391,14 @@ class APN_Settings
                                                         <?php echo esc_html($status_label); ?>
                                                     </label>
                                                 <?php endforeach; ?>
+                                            </td>
+                                            <td class="apn-col-arrow">
+                                                <input
+                                                    type="checkbox"
+                                                    name="apn_settings[<?php echo esc_attr($pt->name); ?>][arrow_nav]"
+                                                    value="1"
+                                                    <?php checked($setting['arrow_nav']); ?>
+                                                    title="<?php esc_attr_e('Move between posts with the ←/→ arrow keys', 'admin-post-navigation'); ?>">
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

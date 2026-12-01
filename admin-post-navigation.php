@@ -144,17 +144,22 @@ class Admin_Post_Navigation
         $enabled  = false;
         $statuses = [];
 
+        $arrow_nav = false;
         foreach ($roles as $role) {
             $s = $this->settings->get_post_type_settings($role, $post_type);
             if (!empty($s['enabled'])) {
                 $enabled  = true;
                 $statuses = array_merge($statuses, (array) $s['statuses']);
             }
+            if (!empty($s['arrow_nav'])) {
+                $arrow_nav = true;
+            }
         }
 
         return [
-            'enabled'  => $enabled,
-            'statuses' => !empty($statuses) ? array_values(array_unique($statuses)) : ['publish'],
+            'enabled'   => $enabled,
+            'statuses'  => !empty($statuses) ? array_values(array_unique($statuses)) : ['publish'],
+            'arrow_nav' => $arrow_nav,
         ];
     }
 
@@ -225,6 +230,7 @@ class Admin_Post_Navigation
             'next'      => null,
             'currentId' => $post->ID,
             'posts'     => [],
+            'arrowNav'  => !empty($settings['arrow_nav']),
             'labels'    => [
                 'quickMove'         => __('Quick Move:', 'admin-post-navigation'),
                 'selectDestination' => __('Select a destination', 'admin-post-navigation'),
@@ -397,6 +403,13 @@ class Admin_Post_Navigation
         $prev_post  = $adjacent['prev'];
         $next_post  = $adjacent['next'];
         $has_select = count($posts) > 1;
+
+        // ←→キー移動用のデータをクラシックJSへ渡す
+        wp_localize_script('admin-post-navigation', 'apnNavData', [
+            'arrowNav' => !empty($settings['arrow_nav']),
+            'prevUrl'  => $prev_post ? get_edit_post_link($prev_post->ID, 'raw') : '',
+            'nextUrl'  => $next_post ? get_edit_post_link($next_post->ID, 'raw') : '',
+        ]);
 ?>
         <div class="admin-post-navigation">
             <div class="apn-navigation-links">
