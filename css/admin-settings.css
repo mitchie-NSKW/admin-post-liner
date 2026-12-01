@@ -1,0 +1,113 @@
+/**
+ * Admin Post Navigation - 設定ページ用スタイル
+ */
+
+.apn-settings-wrap {
+    /* max-width: 1280px; */
+}
+
+.apn-settings-wrap h1 {
+    margin-bottom: 16px;
+}
+
+/* 初回ウィザード案内 */
+.apn-wizard-notice {
+    border-left-color: #0073aa;
+    margin: 15px 0;
+    padding: 12px 16px;
+}
+
+.apn-wizard-notice p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* 権限タブ */
+.apn-role-tabs {
+    margin: 16px 0 0;
+    padding-top: 0;
+}
+
+.apn-role-tabs .nav-tab {
+    cursor: pointer;
+}
+
+.apn-role-tabs .nav-tab-active {
+    /* background: transparent;
+    border-bottom: 1px solid transparent; */
+}
+
+/* WP標準の2カラムレイアウト（poststuff / columns-2）を利用 */
+.apn-layout {
+    margin-top: 16px;
+    /* background: #fff; */
+}
+
+.apn-layout #post-body {
+    margin: 0;
+}
+
+/* 投稿タイプ一覧テーブル */
+.apn-post-types-table {
+    margin-top: 0;
+}
+
+.apn-post-types-table th {
+    font-weight: 600;
+}
+
+.apn-post-types-table .apn-col-enabled {
+    width: 60px;
+    text-align: center;
+}
+
+.apn-post-types-table .apn-col-slug code {
+    background: rgba(0, 0, 0, 0.05);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* 投稿タイプ名の前のメニューアイコン */
+.apn-post-types-table .apn-col-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.apn-post-types-table .apn-menu-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: #8c8f94;
+    flex-shrink: 0;
+}
+
+/* 公開状態チェックボックス */
+.apn-post-types-table .apn-col-statuses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* サイドバーの使い方ボックス */
+.apn-help-box .inside ul {
+    margin-left: 18px;
+    line-height: 1.7;
+}
+
+.apn-help-box .inside li {
+    margin-bottom: 6px;
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+    .apn-post-types-table .apn-col-statuses {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .apn-post-types-table .apn-col-slug {
+        display: none;
+    }
+}
