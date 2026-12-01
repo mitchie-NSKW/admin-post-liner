@@ -1,5 +1,5 @@
 === Admin Post Navigation ===
-Contributors: mitchie-NSKW
+Contributors: nasukawa
 Tags: admin, navigation, post, block editor, classic editor
 Requires at least: 5.8
 Tested up to: 7.1
