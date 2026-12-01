@@ -4,7 +4,7 @@ Tags: admin, navigation, post, edit, block editor, classic editor
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,23 @@ Yes. The settings page provides tabs for each role. You can enable/disable the n
 
 == Changelog ==
 
+= 1.2.0 =
+* 日本語翻訳を追加（英語・日本語対応）。
+* ←/→矢印キーで前/次の投稿へ移動する機能を追加（設定画面で投稿タイプごとにオンオフ可能）。
+* ブロックエディタを公式API（PluginPostStatusInfo）に移行し、サイドバー上部に表示。
+* 投稿リストをキャッシュ化して大規模サイトでの負荷を軽減。
+* 複数権限グループを持つユーザーの設定をマージするよう改善。
+* クイック移動のGoボタンを削除（セレクト選択で即時遷移のため）。
+
+---
+
+* Added Japanese translation (English/Japanese support).
+* Added ←/→ arrow key navigation between posts (toggleable per post type in settings).
+* Migrated the Block Editor integration to the official PluginPostStatusInfo API, displayed at the top of the sidebar.
+* Cached the post list to reduce load on large sites.
+* Improved handling for users with multiple roles (settings are merged).
+* Removed the quick-move Go button (redundant since selection navigates immediately).
+
 = 1.1.0 =
 * ブロックエディタ（Gutenberg）サポートを追加。
 * 権限別設定とタブUIを追加。
@@ -115,6 +132,11 @@ Yes. The settings page provides tabs for each role. You can enable/disable the n
 * Respects Intuitive Custom Post Order menu_order.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+日本語対応・矢印キー移動・ブロックエディタ公式API化・キャッシュ・複数権限対応を追加しました。設定画面で「矢印キー（←/→）での移動を許可」を有効にしてください。
+
+Adds Japanese support, arrow key navigation, official Block Editor API, caching, and multi-role support. Enable "Allow arrow keys" in the settings page.
 
 = 1.1.0 =
 ブロックエディタサポートと権限別設定を追加しました。アップグレード後、設定 > Admin Post Navigation で設定を行ってください。
