@@ -31,6 +31,7 @@ require_once APN_DIR . 'includes/class-apn-settings.php';
  * 言語ファイルの読み込み
  */
 add_action('init', function () {
+    // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- GitHub配布時の翻訳読み込みに必要
     load_plugin_textdomain('admin-post-navigation', false, dirname(plugin_basename(APN_FILE)) . '/languages');
 });
 
@@ -91,6 +92,7 @@ class Admin_Post_Navigation
             );
         }
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- アセット読み込み判定用の表示パラメータ
         $page = isset($_GET['page']) ? sanitize_text_field(wp_unslash($_GET['page'])) : '';
         if ($page === 'admin-post-navigation') {
             $settings_css_path = APN_DIR . 'css/admin-settings.css';
@@ -307,6 +309,7 @@ class Admin_Post_Navigation
         /**
          * 取得条件を上書き可能にするフィルター
          */
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- apn_ は本プラグインのprefix
         $args = apply_filters('apn_query_args', $args, $post);
 
         // キャッシュキー（クエリ条件・ロール・バージョンを含める）
@@ -465,6 +468,7 @@ class Admin_Post_Navigation
  * プラグイン有効化時の処理
  * 初回設定ウィザードのためのリダイレクトフラグをセット
  */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- apn_ は本プラグインのprefix
 function apn_activate()
 {
     if (false === get_option(APN_OPTION_KEY)) {
@@ -476,11 +480,13 @@ register_activation_hook(__FILE__, 'apn_activate');
 /**
  * 有効化後のリダイレクト
  */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- apn_ は本プラグインのprefix
 function apn_activation_redirect()
 {
     if (get_transient('apn_activation_redirect')) {
         delete_transient('apn_activation_redirect');
-        if (isset($_GET['page']) && $_GET['page'] === 'admin-post-navigation') {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- リダイレクト判定用の表示パラメータ
+        if (isset($_GET['page']) && sanitize_text_field(wp_unslash($_GET['page'])) === 'admin-post-navigation') {
             return;
         }
         wp_safe_redirect(admin_url('options-general.php?page=admin-post-navigation'));

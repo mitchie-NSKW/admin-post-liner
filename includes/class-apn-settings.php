@@ -186,19 +186,19 @@ class APN_Settings
 
         if (
             !isset($_POST['apn_settings_nonce']) ||
-            !wp_verify_nonce($_POST['apn_settings_nonce'], 'apn_save_settings')
+            !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['apn_settings_nonce'])), 'apn_save_settings')
         ) {
             return;
         }
 
-        $role = isset($_POST['apn_active_role']) ? sanitize_key($_POST['apn_active_role']) : '';
+        $role = isset($_POST['apn_active_role']) ? sanitize_key(wp_unslash($_POST['apn_active_role'])) : '';
         $valid_roles = $this->get_available_roles();
 
         if (!$role || !isset($valid_roles[$role])) {
             return;
         }
 
-        $raw      = isset($_POST['apn_settings']) ? $_POST['apn_settings'] : [];
+        $raw      = isset($_POST['apn_settings']) ? map_deep(wp_unslash($_POST['apn_settings']), 'sanitize_text_field') : [];
         $clean    = [];
         $valid_pt = $this->get_available_post_types();
 
@@ -274,13 +274,17 @@ class APN_Settings
      */
     protected function get_active_role($roles)
     {
-        // GET パラメータを優先
-        if (isset($_GET['apn_role']) && isset($roles[$_GET['apn_role']])) {
-            return sanitize_key($_GET['apn_role']);
+        // GET パラメータを優先（タブ表示用・nonce不要）
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 表示用パラメータ
+        $role_get = isset($_GET['apn_role']) ? sanitize_key(wp_unslash($_GET['apn_role'])) : '';
+        if ($role_get && isset($roles[$role_get])) {
+            return $role_get;
         }
-        // POST から復元
-        if (isset($_POST['apn_active_role']) && isset($roles[$_POST['apn_active_role']])) {
-            return sanitize_key($_POST['apn_active_role']);
+        // POST から復元（タブ表示用・nonce不要）
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended -- 表示用パラメータ
+        $role_post = isset($_POST['apn_active_role']) ? sanitize_key(wp_unslash($_POST['apn_active_role'])) : '';
+        if ($role_post && isset($roles[$role_post])) {
+            return $role_post;
         }
         // デフォルトは administrator
         if (isset($roles['administrator'])) {
@@ -319,7 +323,8 @@ class APN_Settings
                 </div>
             <?php endif; ?>
 
-            <?php if (isset($_GET['apn_saved']) && $_GET['apn_saved'] === '1') : ?>
+            <?php // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 保存成功メッセージ表示用の表示パラメータ ?>
+            <?php if (isset($_GET['apn_saved']) && sanitize_text_field(wp_unslash($_GET['apn_saved'])) === '1') : ?>
                 <div class="notice notice-success is-dismissible">
                     <p><?php esc_html_e('Settings saved.', 'admin-post-navigation'); ?></p>
                 </div>

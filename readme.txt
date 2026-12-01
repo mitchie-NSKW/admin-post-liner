@@ -1,16 +1,14 @@
 === Admin Post Navigation ===
 Contributors: mitchie-NSKW
-Tags: admin, navigation, post, edit, block editor, classic editor
+Tags: admin, navigation, post, block editor, classic editor
 Requires at least: 5.8
-Tested up to: 6.6
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-投稿編集画面の上部に前/次の投稿へのリンクとクイック移動セレクトボックスを表示します。クラシックエディタとブロックエディタの両方に対応。権限ごと、投稿タイプごとに設定が可能です。
-
-Adds previous/next post navigation links and a quick-move select box to the post edit screen. Supports both the classic editor and the block editor. Settings can be configured per user role and per post type.
+Adds prev/next links, quick-move select, and arrow-key navigation to the post edit screen. Supports Classic and Block Editor.
 
 == Description ==
 
@@ -136,9 +134,7 @@ Yes. The settings page provides tabs for each role. You can enable/disable the n
 == Upgrade Notice ==
 
 = 1.2.0 =
-日本語対応・矢印キー移動・ブロックエディタ公式API化・キャッシュ・複数権限対応を追加しました。設定画面で「矢印キー（←/→）での移動を許可」を有効にしてください。
-
-Adds Japanese support, arrow key navigation, official Block Editor API, caching, and multi-role support. Enable "Allow arrow keys" in the settings page.
+Adds Japanese support, arrow-key navigation, official Block Editor API, caching, and multi-role support. Enable "Allow arrow keys" in Settings.
 
 = 1.1.0 =
 ブロックエディタサポートと権限別設定を追加しました。アップグレード後、設定 > Admin Post Navigation で設定を行ってください。
