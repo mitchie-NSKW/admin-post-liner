@@ -39,8 +39,7 @@
 }
 
 .admin-post-navigation .apn-prev-post:hover,
-.admin-post-navigation .apn-next-post:hover,
-.admin-post-navigation .apn-go-button:hover {
+.admin-post-navigation .apn-next-post:hover {
     background: var(--apn-accent);
     color: #ffffff;
 }
@@ -84,21 +83,6 @@
     border-radius: 3px;
     flex: 1 0 auto;
     min-width: 300px;
-}
-
-.admin-post-navigation .apn-go-button {
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-    color: var(--apn-accent);
-    padding: 8px 12px;
-    min-height: 0;
-    border: none;
-    line-height: 1.4em;
-    background: var(--apn-accent-bg);
-    border-radius: 3px;
-    transition: background 0.2s, color 0.2s;
 }
 
 /* レスポンシブ */

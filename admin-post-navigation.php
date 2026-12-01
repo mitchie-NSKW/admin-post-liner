@@ -234,7 +234,6 @@ class Admin_Post_Navigation
             'labels'    => [
                 'quickMove'         => __('Quick Move:', 'admin-post-navigation'),
                 'selectDestination' => __('Select a destination', 'admin-post-navigation'),
-                'go'                => __('Go', 'admin-post-navigation'),
             ],
         ];
 
@@ -441,7 +440,6 @@ class Admin_Post_Navigation
                                 </option>
                             <?php endforeach; ?>
                         </select>
-                        <a id="apn-post-go" class="apn-go-button"><?php esc_html_e('Go', 'admin-post-navigation'); ?></a>
                     </div>
                 <?php endif; ?>
 

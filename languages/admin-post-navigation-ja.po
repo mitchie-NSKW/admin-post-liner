@@ -24,10 +24,6 @@ msgstr "クイック移動:"
 msgid "Select a destination"
 msgstr "移動先を選択"
 
-#: admin-post-navigation.php
-msgid "Go"
-msgstr "移動"
-
 #: includes/class-apn-settings.php
 msgid "Published"
 msgstr "公開済み"

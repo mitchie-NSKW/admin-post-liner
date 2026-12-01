@@ -75,18 +75,6 @@
                             posts.map(function (p) {
                                 return el('option', { key: p.id, value: p.url }, p.title);
                             })
-                        ),
-                        el(
-                            'a',
-                            {
-                                id: 'apn-post-go',
-                                className: 'apn-go-button',
-                                onClick: function () {
-                                    var sel = document.getElementById('apn-post-select');
-                                    goTo(sel && sel.value);
-                                },
-                            },
-                            labels.go || 'Go'
                         )
                     ),
 
