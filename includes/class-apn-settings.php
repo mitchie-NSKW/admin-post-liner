@@ -350,7 +350,7 @@ class APN_Settings
                                         <th class="apn-col-name"><?php esc_html_e('Post Type', 'admin-post-navigation'); ?></th>
                                         <th class="apn-col-slug"><?php esc_html_e('Slug', 'admin-post-navigation'); ?></th>
                                         <th class="apn-col-statuses"><?php esc_html_e('Post Statuses', 'admin-post-navigation'); ?></th>
-                                        <th class="apn-col-arrow"><?php esc_html_e('Allow moving with the ←/→ arrow keys', 'admin-post-navigation'); ?></th>
+                                        <th class="apn-col-arrow"><?php esc_html_e('Allow arrow keys', 'admin-post-navigation'); ?></th>
                                     </tr>
                                 </thead>
                                 <tbody>
