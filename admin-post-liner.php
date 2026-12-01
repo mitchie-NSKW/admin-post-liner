@@ -19,10 +19,15 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- apl_ は本プラグインのprefix
 define('APL_VERSION', '1.2.0');
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- 同上
 define('APL_FILE', __FILE__);
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- 同上
 define('APL_DIR', plugin_dir_path(__FILE__));
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- 同上
 define('APL_URL', plugin_dir_url(__FILE__));
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- 同上
 define('APL_OPTION_KEY', 'apl_settings');
 
 require_once APL_DIR . 'includes/class-apl-settings.php';

@@ -20,6 +20,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedClassFound -- apl_ は本プラグインのprefix
 class APL_Settings
 {
     const OPTION_KEY = 'apl_settings';
