@@ -20,6 +20,7 @@ Admin Post Navigation は、投稿編集画面の上部にナビゲーション�
 
 * 前/次の投稿へのリンク
 * 同じ投稿タイプの任意の投稿へジャンプできるクイック移動
+* ←/→矢印キーでの投稿間移動（投稿タイプごとにオンオフ可能）
 * クラシックエディタとブロックエディタの両方で動作
 * 権限別設定: 各ユーザー権限ごとに、ナビゲーションを有効化する投稿タイプと対象とする公開状態を設定可能
 * "Intuitive Custom Post Order" プラグインが有効な場合、手動の `menu_order` 並び順を尊重
@@ -32,6 +33,7 @@ Admin Post Navigation adds a navigation bar to the top of the post edit screen, 
 
 * Previous/Next post links.
 * Quick-move to jump to any post in the same post type.
+* ←/→ arrow key navigation between posts (toggleable per post type).
 * Works in both the Classic Editor and the Block Editor.
 * Per-role settings: configure which post types and post statuses are navigable for each user role.
 * Respects manual menu order when the "Intuitive Custom Post Order" plugin is active.
