@@ -2,7 +2,7 @@
 
 /**
  * Plugin Name: Admin Post Navigation
- * Plugin URI: https://github.com/solarus/admin-post-navigation
+ * Plugin URI: https://github.com/mitchie-NSKW/admin-post-navigation
  * Description: Adds previous/next post navigation links and a quick-move select box to the post edit screen. Supports per-post-type enable/disable and post status filtering. Respects manual menu order from the Intuitive Custom Post Order plugin.
  * Version: 1.2.0
  * Requires at least: 5.8
