@@ -1,9 +1,9 @@
 <?php
 
 /**
- * Admin Post Navigation - 設定管理クラス
+ * WP Admin Post Liner - 設定管理クラス
  *
- * オプション構造（apn_settings）:
+ * オプション構造（wapl_settings）:
  * [
  *   'role_slug' => [
  *     'post_type_slug' => [
@@ -20,9 +20,9 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class APN_Settings
+class WAPL_Settings
 {
-    const OPTION_KEY = 'apn_settings';
+    const OPTION_KEY = 'wapl_settings';
 
     /**
      * 選択可能な公開状態
@@ -32,11 +32,11 @@ class APN_Settings
     public function get_available_statuses()
     {
         return [
-            'publish'  => __('Published', 'admin-post-navigation'),
-            'future'   => __('Scheduled', 'admin-post-navigation'),
-            'draft'    => __('Draft', 'admin-post-navigation'),
-            'pending'  => __('Pending Review', 'admin-post-navigation'),
-            'private'  => __('Private', 'admin-post-navigation'),
+            'publish'  => __('Published', 'wp-admin-post-liner'),
+            'future'   => __('Scheduled', 'wp-admin-post-liner'),
+            'draft'    => __('Draft', 'wp-admin-post-liner'),
+            'pending'  => __('Pending Review', 'wp-admin-post-liner'),
+            'private'  => __('Private', 'wp-admin-post-liner'),
         ];
     }
 
@@ -163,10 +163,10 @@ class APN_Settings
     public function add_settings_page()
     {
         add_options_page(
-            __('Admin Post Navigation', 'admin-post-navigation'),
-            __('Admin Post Navigation', 'admin-post-navigation'),
+            __('WP Admin Post Liner', 'wp-admin-post-liner'),
+            __('WP Admin Post Liner', 'wp-admin-post-liner'),
             'manage_options',
-            'admin-post-navigation',
+            'wp-admin-post-liner',
             [$this, 'render_settings_page']
         );
     }
@@ -176,7 +176,7 @@ class APN_Settings
      */
     public function handle_save()
     {
-        if (!isset($_POST['apn_settings_submit'])) {
+        if (!isset($_POST['wapl_settings_submit'])) {
             return;
         }
 
@@ -185,20 +185,20 @@ class APN_Settings
         }
 
         if (
-            !isset($_POST['apn_settings_nonce']) ||
-            !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['apn_settings_nonce'])), 'apn_save_settings')
+            !isset($_POST['wapl_settings_nonce']) ||
+            !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wapl_settings_nonce'])), 'wapl_save_settings')
         ) {
             return;
         }
 
-        $role = isset($_POST['apn_active_role']) ? sanitize_key(wp_unslash($_POST['apn_active_role'])) : '';
+        $role = isset($_POST['wapl_active_role']) ? sanitize_key(wp_unslash($_POST['wapl_active_role'])) : '';
         $valid_roles = $this->get_available_roles();
 
         if (!$role || !isset($valid_roles[$role])) {
             return;
         }
 
-        $raw      = isset($_POST['apn_settings']) ? map_deep(wp_unslash($_POST['apn_settings']), 'sanitize_text_field') : [];
+        $raw      = isset($_POST['wapl_settings']) ? map_deep(wp_unslash($_POST['wapl_settings']), 'sanitize_text_field') : [];
         $clean    = [];
         $valid_pt = $this->get_available_post_types();
 
@@ -221,10 +221,10 @@ class APN_Settings
         $this->save_role_settings($role, $clean);
 
         $referer = wp_get_referer();
-        if (!$referer || false === strpos($referer, 'page=admin-post-navigation')) {
-            $referer = admin_url('options-general.php?page=admin-post-navigation');
+        if (!$referer || false === strpos($referer, 'page=wp-admin-post-liner')) {
+            $referer = admin_url('options-general.php?page=wp-admin-post-liner');
         }
-        wp_safe_redirect(add_query_arg(['apn_saved' => '1', 'apn_role' => $role], $referer));
+        wp_safe_redirect(add_query_arg(['wapl_saved' => '1', 'wapl_role' => $role], $referer));
         exit;
     }
 
@@ -276,13 +276,13 @@ class APN_Settings
     {
         // GET パラメータを優先（タブ表示用・nonce不要）
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 表示用パラメータ
-        $role_get = isset($_GET['apn_role']) ? sanitize_key(wp_unslash($_GET['apn_role'])) : '';
+        $role_get = isset($_GET['wapl_role']) ? sanitize_key(wp_unslash($_GET['wapl_role'])) : '';
         if ($role_get && isset($roles[$role_get])) {
             return $role_get;
         }
         // POST から復元（タブ表示用・nonce不要）
         // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended -- 表示用パラメータ
-        $role_post = isset($_POST['apn_active_role']) ? sanitize_key(wp_unslash($_POST['apn_active_role'])) : '';
+        $role_post = isset($_POST['wapl_active_role']) ? sanitize_key(wp_unslash($_POST['wapl_active_role'])) : '';
         if ($role_post && isset($roles[$role_post])) {
             return $role_post;
         }
@@ -311,29 +311,29 @@ class APN_Settings
         $active_role = $this->get_active_role($roles);
         $role_settings = $this->get_role_settings($active_role);
 ?>
-        <div class="wrap apn-settings-wrap">
-            <h1><?php esc_html_e('Admin Post Navigation Settings', 'admin-post-navigation'); ?></h1>
+        <div class="wrap wapl-settings-wrap">
+            <h1><?php esc_html_e('WP Admin Post Liner Settings', 'wp-admin-post-liner'); ?></h1>
 
             <?php if ($is_first) : ?>
-                <div class="apn-wizard-notice notice notice-info">
+                <div class="wapl-wizard-notice notice notice-info">
                     <p>
-                        <strong><?php esc_html_e('Welcome to the initial setup.', 'admin-post-navigation'); ?></strong><br>
-                        <?php esc_html_e('For each role, select the post types to enable navigation and the post statuses to include.', 'admin-post-navigation'); ?>
+                        <strong><?php esc_html_e('Welcome to the initial setup.', 'wp-admin-post-liner'); ?></strong><br>
+                        <?php esc_html_e('For each role, select the post types to enable navigation and the post statuses to include.', 'wp-admin-post-liner'); ?>
                     </p>
                 </div>
             <?php endif; ?>
 
             <?php // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 保存成功メッセージ表示用の表示パラメータ ?>
-            <?php if (isset($_GET['apn_saved']) && sanitize_text_field(wp_unslash($_GET['apn_saved'])) === '1') : ?>
+            <?php if (isset($_GET['wapl_saved']) && sanitize_text_field(wp_unslash($_GET['wapl_saved'])) === '1') : ?>
                 <div class="notice notice-success is-dismissible">
-                    <p><?php esc_html_e('Settings saved.', 'admin-post-navigation'); ?></p>
+                    <p><?php esc_html_e('Settings saved.', 'wp-admin-post-liner'); ?></p>
                 </div>
             <?php endif; ?>
 
-            <h2 class="nav-tab-wrapper apn-role-tabs">
+            <h2 class="nav-tab-wrapper wapl-role-tabs">
                 <?php foreach ($roles as $slug => $role_data) : ?>
                     <a
-                        href="<?php echo esc_url(add_query_arg('apn_role', $slug, admin_url('options-general.php?page=admin-post-navigation'))); ?>"
+                        href="<?php echo esc_url(add_query_arg('wapl_role', $slug, admin_url('options-general.php?page=wp-admin-post-liner'))); ?>"
                         class="nav-tab <?php echo $active_role === $slug ? 'nav-tab-active' : ''; ?>"
                         data-role="<?php echo esc_attr($slug); ?>">
                         <?php echo esc_html(translate_user_role($role_data['name'])); ?>
@@ -341,21 +341,21 @@ class APN_Settings
                 <?php endforeach; ?>
             </h2>
 
-            <div id="poststuff" class="apn-layout">
+            <div id="poststuff" class="wapl-layout">
                 <div id="post-body" class="metabox-holder columns-2">
                     <div id="post-body-content">
                         <form method="post" action="">
-                            <?php wp_nonce_field('apn_save_settings', 'apn_settings_nonce'); ?>
-                            <input type="hidden" name="apn_active_role" value="<?php echo esc_attr($active_role); ?>">
+                            <?php wp_nonce_field('wapl_save_settings', 'wapl_settings_nonce'); ?>
+                            <input type="hidden" name="wapl_active_role" value="<?php echo esc_attr($active_role); ?>">
 
-                            <table class="widefat striped apn-post-types-table">
+                            <table class="widefat striped wapl-post-types-table">
                                 <thead>
                                     <tr>
-                                        <th class="apn-col-enabled"><?php esc_html_e('Enabled', 'admin-post-navigation'); ?></th>
-                                        <th class="apn-col-name"><?php esc_html_e('Post Type', 'admin-post-navigation'); ?></th>
-                                        <th class="apn-col-slug"><?php esc_html_e('Slug', 'admin-post-navigation'); ?></th>
-                                        <th class="apn-col-statuses"><?php esc_html_e('Post Statuses', 'admin-post-navigation'); ?></th>
-                                        <th class="apn-col-arrow"><?php esc_html_e('Allow arrow keys', 'admin-post-navigation'); ?></th>
+                                        <th class="wapl-col-enabled"><?php esc_html_e('Enabled', 'wp-admin-post-liner'); ?></th>
+                                        <th class="wapl-col-name"><?php esc_html_e('Post Type', 'wp-admin-post-liner'); ?></th>
+                                        <th class="wapl-col-slug"><?php esc_html_e('Slug', 'wp-admin-post-liner'); ?></th>
+                                        <th class="wapl-col-statuses"><?php esc_html_e('Post Statuses', 'wp-admin-post-liner'); ?></th>
+                                        <th class="wapl-col-arrow"><?php esc_html_e('Allow arrow keys', 'wp-admin-post-liner'); ?></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -370,40 +370,40 @@ class APN_Settings
                                             : ['enabled' => false, 'statuses' => ['publish'], 'arrow_nav' => false];
                                     ?>
                                         <tr>
-                                            <td class="apn-col-enabled">
+                                            <td class="wapl-col-enabled">
                                                 <input
                                                     type="checkbox"
-                                                    name="apn_settings[<?php echo esc_attr($pt->name); ?>][enabled]"
+                                                    name="wapl_settings[<?php echo esc_attr($pt->name); ?>][enabled]"
                                                     value="1"
                                                     <?php checked($setting['enabled']); ?>
-                                                    class="apn-enabled-toggle">
+                                                    class="wapl-enabled-toggle">
                                             </td>
-                                            <td class="apn-col-name">
-                                                <span class="apn-menu-icon dashicons <?php echo esc_attr($pt->menu_icon ?: 'dashicons-admin-post'); ?>"></span>
+                                            <td class="wapl-col-name">
+                                                <span class="wapl-menu-icon dashicons <?php echo esc_attr($pt->menu_icon ?: 'dashicons-admin-post'); ?>"></span>
                                                 <strong><?php echo esc_html($pt->labels->name); ?></strong>
                                             </td>
-                                            <td class="apn-col-slug">
+                                            <td class="wapl-col-slug">
                                                 <code><?php echo esc_html($pt->name); ?></code>
                                             </td>
-                                            <td class="apn-col-statuses">
+                                            <td class="wapl-col-statuses">
                                                 <?php foreach ($statuses as $status_slug => $status_label) : ?>
-                                                    <label class="apn-status-label">
+                                                    <label class="wapl-status-label">
                                                         <input
                                                             type="checkbox"
-                                                            name="apn_settings[<?php echo esc_attr($pt->name); ?>][statuses][]"
+                                                            name="wapl_settings[<?php echo esc_attr($pt->name); ?>][statuses][]"
                                                             value="<?php echo esc_attr($status_slug); ?>"
                                                             <?php checked(in_array($status_slug, $setting['statuses'], true)); ?>>
                                                         <?php echo esc_html($status_label); ?>
                                                     </label>
                                                 <?php endforeach; ?>
                                             </td>
-                                            <td class="apn-col-arrow">
+                                            <td class="wapl-col-arrow">
                                                 <input
                                                     type="checkbox"
-                                                    name="apn_settings[<?php echo esc_attr($pt->name); ?>][arrow_nav]"
+                                                    name="wapl_settings[<?php echo esc_attr($pt->name); ?>][arrow_nav]"
                                                     value="1"
                                                     <?php checked($setting['arrow_nav']); ?>
-                                                    title="<?php esc_attr_e('Move between posts with the ←/→ arrow keys', 'admin-post-navigation'); ?>">
+                                                    title="<?php esc_attr_e('Move between posts with the ←/→ arrow keys', 'wp-admin-post-liner'); ?>">
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
@@ -412,9 +412,9 @@ class APN_Settings
 
                             <p class="submit">
                                 <?php submit_button(
-                                    __('Save Settings', 'admin-post-navigation'),
+                                    __('Save Settings', 'wp-admin-post-liner'),
                                     'primary',
-                                    'apn_settings_submit',
+                                    'wapl_settings_submit',
                                     false
                                 ); ?>
                             </p>
@@ -422,14 +422,14 @@ class APN_Settings
                     </div>
 
                     <div id="postbox-container-1" class="postbox-container">
-                        <div class="postbox apn-help-box">
-                            <h2 class="hndle"><span><?php esc_html_e('Usage', 'admin-post-navigation'); ?></span></h2>
+                        <div class="postbox wapl-help-box">
+                            <h2 class="hndle"><span><?php esc_html_e('Usage', 'wp-admin-post-liner'); ?></span></h2>
                             <div class="inside">
                                 <ul>
-                                    <li><?php esc_html_e('Use the tabs above to switch between roles and configure settings for each role.', 'admin-post-navigation'); ?></li>
-                                    <li><?php esc_html_e('Navigation is displayed only on the edit screen of post types that have "Enabled" checked.', 'admin-post-navigation'); ?></li>
-                                    <li><?php esc_html_e('Only posts with the selected "Post Statuses" will appear as candidates for previous/next/quick move.', 'admin-post-navigation'); ?></li>
-                                    <li><?php esc_html_e('Sort order is determined by menu_order (manual ordering via Intuitive Custom Post Order, etc.) and then by post date.', 'admin-post-navigation'); ?></li>
+                                    <li><?php esc_html_e('Use the tabs above to switch between roles and configure settings for each role.', 'wp-admin-post-liner'); ?></li>
+                                    <li><?php esc_html_e('Navigation is displayed only on the edit screen of post types that have "Enabled" checked.', 'wp-admin-post-liner'); ?></li>
+                                    <li><?php esc_html_e('Only posts with the selected "Post Statuses" will appear as candidates for previous/next/quick move.', 'wp-admin-post-liner'); ?></li>
+                                    <li><?php esc_html_e('Sort order is determined by menu_order (manual ordering via Intuitive Custom Post Order, etc.) and then by post date.', 'wp-admin-post-liner'); ?></li>
                                 </ul>
                             </div>
                         </div>
